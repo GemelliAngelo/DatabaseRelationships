@@ -56,11 +56,11 @@ namespace DatabaseRelationships
                     ]
                 };
 
-                try
+                if (!books.ContainsKey(book.Id))
                 {
                     books.Add(book.Id, book);
                 }
-                catch (Exception)
+                else
                 {
                     books[book.Id].Authors.Add(new Author()
                     {
