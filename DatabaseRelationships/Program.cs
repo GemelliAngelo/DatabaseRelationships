@@ -56,11 +56,7 @@ namespace DatabaseRelationships
                     ]
                 };
 
-                if (!books.ContainsKey(book.Id))
-                {
-                    books.Add(book.Id, book);
-                }
-                else
+                if (books.ContainsKey(book.Id))
                 {
                     books[book.Id].Authors.Add(new Author()
                     {
@@ -68,6 +64,10 @@ namespace DatabaseRelationships
                         FirstName = dr.GetString("FirstName"),
                         LastName = dr.GetString("LastName")
                     });
+                }
+                else
+                {
+                    books.Add(book.Id, book);
                 }
             }
 
