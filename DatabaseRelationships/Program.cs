@@ -11,8 +11,8 @@ namespace DatabaseRelationships
 
         static void Main(string[] args)
         {
-            var booksDict = GetBooks();
-            foreach (KeyValuePair<int, Book> book in booksDict)
+            var books = GetBooks();
+            foreach (KeyValuePair<int, Book> book in books)
             {
                 Console.WriteLine("---------------------------------------");
                 Console.WriteLine(JsonSerializer.Serialize(book.Value));
@@ -38,8 +38,7 @@ namespace DatabaseRelationships
                 throw new Exception("No records found!");
             }
 
-            var books = new List<Book>();
-            var booksDict = new Dictionary<int, Book>();
+            var books= new Dictionary<int, Book>();
 
             while (dr.Read())
             {
@@ -59,11 +58,11 @@ namespace DatabaseRelationships
 
                 try
                 {
-                    booksDict.Add(book.Id, book);
+                    books.Add(book.Id, book);
                 }
                 catch (Exception)
                 {
-                    booksDict[book.Id].Authors.Add(new Author()
+                    books[book.Id].Authors.Add(new Author()
                     {
                         Id = dr.GetInt32("AuthorId"),
                         FirstName = dr.GetString("FirstName"),
@@ -72,7 +71,7 @@ namespace DatabaseRelationships
                 }
             }
 
-            return booksDict;
+            return books;
         }
     }
 }
