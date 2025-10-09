@@ -69,8 +69,8 @@ namespace DapperExample
             var query = "INSERT INTO Books VALUES(@name, @categoryId)";
             connection.Execute(query, new { book.Name, categoryId = book.Category?.Id });
 
-            query = "INSERT INTO BookDetails VALUES(@isbn, @publicationDate)";
-            connection.Execute(query, new { book.ISBN, book.PublicationDate });
+            query = "INSERT INTO BookDetails VALUES(@bookId, @isbn, @publicationDate)";
+            connection.Execute(query, new { book.Id, book.ISBN, book.PublicationDate });
         }
     }
 }
