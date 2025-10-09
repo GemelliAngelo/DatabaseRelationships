@@ -26,6 +26,7 @@ namespace DatabaseRelationships.Entities
         {
             return x?.Id == y?.Id;
         }
+
         /// <summary>
         /// Returns a hash code for the specified <see cref="Book"/> object.
         /// </summary>
