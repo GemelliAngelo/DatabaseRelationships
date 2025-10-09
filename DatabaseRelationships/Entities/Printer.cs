@@ -7,6 +7,16 @@ namespace DatabaseRelationships.Entities
     internal static class Printer
     {
         private static readonly string _connectionString = "Server=localhost;Database=LibraryDb;User Id=sa;Password=bitspa.1;TrustServerCertificate=true";
+
+        /// <summary>
+        /// Retrieves a collection of books along with their associated categories, authors, and details.
+        /// </summary>
+        /// <remarks>This method queries the database to retrieve information about books, including their
+        /// categories,  authors, ISBN, and publication dates. Each book may have multiple authors, and the method
+        /// ensures  that all authors are associated with the correct book in the returned collection.</remarks>
+        /// <returns>A dictionary where the key is the book's unique identifier, and the value is a <see cref="Book"/> object
+        /// containing the book's details, category, and associated authors.</returns>
+        /// <exception cref="Exception">Thrown if no records are found in the database.</exception>
         internal static Dictionary<int, Book> GetBooks()
         {
             var query = "SELECT B.Id, B.Name, C.Id AS CategoryId, C.Name AS Category, BD.ISBN, BD.PublicationDate, A.Id AS AuthorId, A.FirstName, A.LastName" +
@@ -62,6 +72,15 @@ namespace DatabaseRelationships.Entities
             return books;
         }
 
+        /// <summary>
+        /// Retrieves a list of books, including their categories, authors, and additional details, from the database.
+        /// </summary>
+        /// <remarks>This method executes a SQL query to fetch book data, including associated categories,
+        /// authors, and book details. Each book in the returned list includes its category and a collection of authors.
+        /// If multiple authors are associated with the same book, they are grouped under the book's <see
+        /// cref="Book.Authors"/> property.</remarks>
+        /// <returns>A list of <see cref="Book"/> objects, each containing details about the book, its category, and its authors.</returns>
+        /// <exception cref="Exception">Thrown if no records are found in the database.</exception>
         internal static List<Book> GetBooksLinq()
         {
             var query = "SELECT B.Id, B.Name, C.Id AS CategoryId, C.Name AS Category, BD.ISBN, BD.PublicationDate, A.Id AS AuthorId, A.FirstName, A.LastName" +

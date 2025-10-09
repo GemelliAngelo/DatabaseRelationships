@@ -5,7 +5,6 @@ namespace DatabaseRelationships
 {
     internal class Program
     {
-
         static void Main(string[] args)
         {
             var books = Printer.GetBooks();
@@ -25,7 +24,5 @@ namespace DatabaseRelationships
                 Console.WriteLine(JsonSerializer.Serialize(book));
             }
         }
-
-
     }
 }
